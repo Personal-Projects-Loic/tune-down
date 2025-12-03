@@ -1,17 +1,26 @@
 import { NftOffer } from "../../types/nftOffer";
 import { notify } from "../../utils/notify";
 
-export const getSellOffer = async (nft_id: string): Promise<NftOffer[] | null> => {
+export const getSellOffer = async (
+  nft_id: string,
+): Promise<NftOffer[] | null> => {
   try {
-    const response = await fetch(`${import.meta..VITE_TUNEDOWN_API_URL}/wallet/getSellOffer`, {
-      method: "GET",
-      credentials: "include",
-      mode: "cors",
-    });
+    const response = await fetch(
+      `${import.meta.VITE_TUNEDOWN_API_URL}/wallet/getSellOffer`,
+      {
+        method: "GET",
+        credentials: "include",
+        mode: "cors",
+      },
+    );
 
     if (response.status === 404) {
-      notify({ title: "0 offres", message: "Aucune offre de vente trouvée pour ce NFT", type: "warning" });
-      return null
+      notify({
+        title: "0 offres",
+        message: "Aucune offre de vente trouvée pour ce NFT",
+        type: "warning",
+      });
+      return null;
     }
 
     if (!response.ok) {
@@ -19,7 +28,11 @@ export const getSellOffer = async (nft_id: string): Promise<NftOffer[] | null> =
     }
 
     const data = await response.json();
-    notify({ title: "Offres de vente récupérées", message: "Offres de vente récupérées avec succès", type: "success" });
+    notify({
+      title: "Offres de vente récupérées",
+      message: "Offres de vente récupérées avec succès",
+      type: "success",
+    });
     return data;
   } catch (err) {
     console.error(err);
